@@ -1,39 +1,42 @@
-# スマホとチャットからの操作
+# ReckonLint で記事の数字を点検する
 
-## 順位と数値を区別する
+CSVを更新したら、Markdownのどこを直せばいいか。英国の実質GDPの[実際の改定](../reckonlint/starter/SOURCE.md)を使った練習記事では、同じ「+0.1%」でも見直すのは3行目だけです。
 
-ソースの展開先で、次の2行を別々に実行します。両方とも3行目に意図的な誤りが1件あり、終了コードは1です。
+| 練習記事 | 判定 |
+|---|---|
+| 3行目　8月の改定後の値 | **要確認　+0.1% → 0.0%** |
+| 4行目　10月15日発表時点の8月の値 | 維持　+0.1% |
+| 5行目　7月の値 | 維持　+0.4% |
 
-```sh
-python3 -B -m reckonlint brief examples/cldr --work cldr-audit --text
-python3 -B -m reckonlint brief examples/census --work state-audit --attention
-```
-
-CLDRでは値が同じで順位だけが165位から167位に変わります。米国の例では同じ基準日の推計人口が20,002,427人から19,947,809人へ変わり、順位は4位を維持しました。どちらも4行目は当時の引用です。順位表の行数が足りない場合は保留、同順位の件数や構成が変わった場合は再確認です。
-
-`--attention` は保留と要確認を全件残し、一致した明細を省く私用JSONです。`exit`、`current`、`phase`、`checked` と `claims` を先に確認してください。パスや数値が含まれます。共有ログには `pr --counts` を使います。スマホから利用する場合、Pythonが動く環境で実行し、必要な結果だけを確認してください。
+[検査画面を見る](ons.png) · [プレリリース版 0.1.0rc4 のソースZIPをダウンロード](https://github.com/kuma-timeline/reckonlint-oss/releases/download/v0.1.0rc4/reckonlint-0.1.0rc4-source.zip) · [チェックサムと配布キット](https://github.com/kuma-timeline/reckonlint-oss/releases/tag/v0.1.0rc4)
 
 ## 2回の改定を一度で試す
 
-ソースZIPを展開したフォルダで、次の1行を実行します。既存フォルダは上書きしません。
+Python 3.11以上とJSON対応のSQLiteがあれば、追加のインストールは不要です。ソースZIPを展開し、`pyproject.toml` のあるフォルダーで次のコマンドを実行します。スマホでは上の検査画面で結果を確認できます。コマンドの実行にはPythonが使える端末または作業環境が必要です。
 
 ```sh
-python3 -B -m reckonlint trial walkthrough --text
+python3 -B -m reckonlint trial ../reckonlint-trial --text
 ```
+
+Windowsでは `python3` の代わりに `py -3` を使えます。出力先は展開したフォルダーの隣です。すでにある場合は別の名前を指定し、以下のパスも合わせてください。
 
 1. 1回目は英国統計の実際の改定です。3行目の8月の現在値だけを0.0%に直すと通ります。4行目の10月発表時点の引用と5行目の7月の値は保ちます。
 2. 2回目は架空のデータを使います。7月を0.5%に変え、5行目の指摘と訂正を確認します。この値を統計として引用しないでください。
 
-`trial` は4場面が想定どおりなら終了0です。`walkthrough/01-stale.md` などの結果と、同名のフォルダにある記事を見比べられます。個々の検査を実行するなら次を1行ずつ試します。
+`trial` は4場面が想定どおりなら終了0です。`../reckonlint-trial/01-stale.md` などの結果と、同名のフォルダにある記事を見比べられます。この練習データは行番号と値の表示が許可されています。個々の検査を実行するなら次を1行ずつ試します。
 
 ```sh
-python3 -B -m reckonlint pr walkthrough/00-base walkthrough/01-stale --public
-python3 -B -m reckonlint pr walkthrough/00-base walkthrough/02-fixed --public
-python3 -B -m reckonlint pr walkthrough/02-reviewed walkthrough/03-revision --public
-python3 -B -m reckonlint pr walkthrough/02-reviewed walkthrough/04-repaired --public
+python3 -B -m reckonlint pr ../reckonlint-trial/00-base ../reckonlint-trial/01-stale --public
+python3 -B -m reckonlint pr ../reckonlint-trial/00-base ../reckonlint-trial/02-fixed --public
+python3 -B -m reckonlint pr ../reckonlint-trial/02-reviewed ../reckonlint-trial/03-revision --public
+python3 -B -m reckonlint pr ../reckonlint-trial/02-reviewed ../reckonlint-trial/04-repaired --public
 ```
 
 順に終了1、0、1、0が想定です。通常は `--public` を省きます。終了2は保留、3は入力や実行の問題です。途中停止、対象なし、実行されなかったチェックは合格にしません。
+
+[初回につまずいた点を報告する](https://github.com/kuma-timeline/reckonlint-oss/issues/new?template=first-run.md) · [次の更新での利用を報告する](https://github.com/kuma-timeline/reckonlint-oss/issues/new?template=integration.md)
+
+GitHubのIssueは公開です。実データ、個人情報、ログは載せず、架空の例を使ってください。
 
 ### 継続利用の注意
 
@@ -42,7 +45,7 @@ python3 -B -m reckonlint pr walkthrough/02-reviewed walkthrough/04-repaired --pu
 - 既定では件数と判定理由のみです。公開済みの入力に限り、基準版と同じ表示許可設定と `--public` の両方があれば、許可された行と必要な値を表示できます。位置だけの設定も選べます。GitHub上での表示は利用者のリポジトリで別途検証してください。
 - 順位や条件は `reckonlint-plan.json` を固定して件数で確認します。数値を直しただけで計算の要確認を解除しません。[承認・表示・負荷上限とCIの手順](../examples/ci/README.md)
 
-## 最初に英国GDPの例を試す
+## 自分で記事を1行だけ直す
 
 Python 3.11以上とJSON対応SQLiteがある端末で、展開したソースの直下から次を実行します。スマホから自分のクラウド端末に指示しても構いません。サイトへの接続、追加の有料API、常駐サーバーは不要です。
 
@@ -62,7 +65,22 @@ python3 -B -m reckonlint brief news --strict --text
 
 通常は0、改定履歴も確認する厳格モードは1です。再度HTMLを保存する際は別名を指定します。`--text` を省くとJSON、`--counts` は件数を中心に出力します。`brief` の2は判定保留、3は入力や実行の問題です。停止後は同じ設定のまま時間・バッチ制限を解除して再実行します。`news/.reckonlint-brief` が例の作業領域です。過去の結果や撤回済みデータを新しい成果物に流用しないでください。
 
+## 順位と数値を区別する
+
+ソースの展開先で、次の2行を別々に実行します。両方とも3行目に意図的な誤りが1件あり、終了コードは1です。
+
+```sh
+python3 -B -m reckonlint brief examples/cldr --work cldr-audit --text
+python3 -B -m reckonlint brief examples/census --work state-audit --attention
+```
+
+CLDRでは値が同じで順位だけが165位から167位に変わります。米国の例では同じ基準日の推計人口が20,002,427人から19,947,809人へ変わり、順位は4位を維持しました。どちらも4行目は当時の引用です。順位表の行数が足りない場合は保留、同順位の件数や構成が変わった場合は再確認です。
+
+`--attention` は保留と要確認を全件残し、一致した明細を省く私用JSONです。`exit`、`current`、`phase`、`checked` と `claims` を先に確認してください。パスや数値が含まれます。共有ログには `pr --counts` を使います。スマホから利用する場合、Pythonが動く環境で実行し、必要な結果だけを確認してください。
+
 ## 手元の資料に適用する
+
+以下は[配布キットからインストールしたCLI](../README.md#install-a-local-wheel)の操作です。
 
 1. 検証したい数値を `<!--rl:aug-->+0.1%<!--/rl-->` のように囲みます。記事中の別の引用には別の識別子を付けます。
 2. インストール済みのコマンドで `reckonlint draft series.csv --article brief.md --date 2026-11-12 --percent --out reckonlint.toml` を実行します。作業用ディレクトリ内のファイルに限ります。

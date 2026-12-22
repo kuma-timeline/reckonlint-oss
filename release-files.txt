@@ -1,5 +1,6 @@
 .gitattributes
 .github/ISSUE_TEMPLATE/bug.md
+.github/ISSUE_TEMPLATE/first-run.md
 .github/ISSUE_TEMPLATE/integration.md
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/check.yml

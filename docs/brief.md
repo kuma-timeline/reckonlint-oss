@@ -1,6 +1,6 @@
 # Bind a real article to CSV editions
 
-Start with one sentence and one known control. The [bundled case](../reckonlint/starter/) has a complete configuration. All commands here run offline from a directory with authorized local inputs, using the installed CLI. Keep the article, configuration and CSVs outside the source checkout. Exclude `.reckonlint*`, ledgers, plans and HTML from commits unless you intentionally reviewed the exact public files.
+Start with one sentence and one known control. The [bundled case](../reckonlint/starter/) has a complete configuration. These steps use the [installed CLI](../README.md#install-a-local-wheel) in a separate folder with authorized local inputs. If you just want to see the result, [try the source ZIP](../README.md#try-two-updates-with-one-command) first. Keep the article, configuration and CSVs outside the source checkout. Exclude `.reckonlint*`, ledgers, plans and HTML from commits unless you intentionally reviewed the exact public files.
 
 ## First check with your own data
 
@@ -23,7 +23,7 @@ reckonlint draft january.csv --article brief.md --date 2026-01-31 --percent --ou
 reckonlint brief --text
 ```
 
-Expect **2**. A draft starts with unknown permission and coverage. It cannot certify either. It computes the local CSV digest, records the capture time, finds marker names and proposes same-name keys. It does not verify that the selected rows are the right ones. For another export, add `--id-column key --value-column score`. Leave off `--percent` for plain decimals. Use one unit and suffix per brief.
+**Expect exit 2 (hold) on this first run.** A draft starts with unknown permission and coverage. It cannot certify either. It computes the local CSV digest, records the capture time, finds marker names and proposes same-name keys. It does not verify that the selected rows are the right ones. For another export, add `--id-column key --value-column score`. Leave off `--percent` for plain decimals. Use one unit and suffix per brief.
 
 For this invented example only, update the generated settings as follows. Keep the generated paths, dates and digests. Replace tables of the same name rather than duplicating them.
 
@@ -47,6 +47,8 @@ grouping = "One estimate per region"
 In `[editions.2026-01-31]` set `completeness = "complete"` and uncomment the evidence line, giving `evidence = "Reconciled both named regions to the two exercise rows."`. Run `reckonlint brief --text` again. Expect 0. With your own sources, document real permission, a coverage basis, edition link or archive ID in `revision`, `origin` and the extractor identity. Declare `reuse = "permitted"` only with proper attribution and a verified permission for the intended use. Local checks never authorize redistribution or model input.
 
 ## Next release
+
+This is the local workflow. For pull requests, [approve the next edition separately](../examples/ci/README.md#next-month) on the trusted base before updating the article.
 
 Save `february.csv` with the same two headers and the same period of observation. Change only `north` to `12.1`. This February publication corrects the January observation.
 
