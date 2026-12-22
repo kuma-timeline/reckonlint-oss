@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReckonLint plan, version 1",
+  "description": "Editor assistance for reviewed local manifests. Validate with the application before a run. Coverage, rights and edition intent require a human check.",
+  "type": "object",
+  "properties": {
+    "schema": {"const":"reckonlint/1"},
+    "project": {"$ref":"#/$defs/identifier"},
+    "before": {"$ref":"#/$defs/edition"},
+    "after": {"$ref":"#/$defs/edition"},
+    "claims": {"type":"array","items":{"$ref":"#/$defs/claim"},"minItems":1}
+  },
+  "required": ["schema","project","before","after","claims"],
+  "additionalProperties": false,
+  "$defs": {
+    "label": {"type":"string","minLength":1,"pattern":"\\S","not":{"pattern":"\\u0000"}},
+    "identifier": {"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "sha": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "scope": {
+      "description": "All nine explicit conditions are needed for a conclusive comparison. Keep uncertain fields absent.",
+      "type": "object",
+      "properties": {
+        "unit": {"$ref":"#/$defs/label"},
+        "period": {"$ref":"#/$defs/label"},
+        "region": {"$ref":"#/$defs/label"},
+        "population": {"$ref":"#/$defs/label"},
+        "definition": {"$ref":"#/$defs/label"},
+        "footnote": {"$ref":"#/$defs/label"},
+        "exception": {"$ref":"#/$defs/label"},
+        "exclusion": {"$ref":"#/$defs/label"},
+        "grouping": {"$ref":"#/$defs/label"}
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "reuse": {"enum":["local","permitted","unknown"]},
+        "basis": {"$ref":"#/$defs/label"},
+        "attribution": {"$ref":"#/$defs/label"}
+      },
+      "required": ["reuse","basis"],
+      "additionalProperties": false,
+      "if": {"properties":{"reuse":{"const":"permitted"}},"required":["reuse"]},
+      "then": {"required":["attribution"]}
+    },
+    "edition": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref":"#/$defs/identifier"},
+      "additionalProperties": {"$ref":"#/$defs/source"}
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "version": {"$ref":"#/$defs/label"},
+        "state": {"enum":["available","unavailable","withdrawn","partial","superseded"]},
+        "captured_at": {"type":"string","description":"ISO 8601 timestamp with time zone."},
+        "published_at": {"type":"string","description":"ISO 8601 date or date-time."},
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s?#]+$",
+          "description": "Reference only. No credentials, query or fragment."
+        },
+        "origin": {"$ref":"#/$defs/label"},
+        "reason": {"$ref":"#/$defs/label"},
+        "revision": {"$ref":"#/$defs/label"},
+        "schema_id": {"$ref":"#/$defs/label"},
+        "extractor": {
+          "type": "object",
+          "properties": {"id":{"$ref":"#/$defs/label"},"version":{"$ref":"#/$defs/label"}},
+          "required": ["id","version"],
+          "additionalProperties": false
+        },
+        "scope": {"$ref":"#/$defs/scope"},
+        "completeness": {"enum":["complete","partial","unknown"]},
+        "evidence": {"$ref":"#/$defs/label"},
+        "rights": {"$ref":"#/$defs/rights"},
+        "key": {"type":"array","items":{"$ref":"#/$defs/label"},"uniqueItems":true,"minItems":1},
+        "index": {"type":"array","items":{"$ref":"#/$defs/label"},"uniqueItems":true},
+        "columns": {
+          "type": "object",
+          "propertyNames": {"$ref":"#/$defs/label"},
+          "additionalProperties": {"$ref":"#/$defs/label"}
+        },
+        "format": {
+          "enum": ["jsonl","csv","json","json-map","docling-table","docling-text","patch","bundles"]
+        },
+        "pointer": {"type":"string","pattern":"^(?:/.*)?$"},
+        "mapping": {"$ref":"#/$defs/mapping"},
+        "base_sha256": {"$ref":"#/$defs/sha"},
+        "sha256": {"$ref":"#/$defs/sha"},
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "propertyNames": {"$ref":"#/$defs/label"},
+            "additionalProperties": {"type":["string","null","number","boolean"]}
+          }
+        },
+        "path": {"$ref":"#/$defs/label"},
+        "pinned": {"const":true}
+      },
+      "required": [
+        "version",
+        "state",
+        "captured_at",
+        "scope",
+        "completeness",
+        "rights",
+        "schema_id",
+        "extractor"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"state":{"enum":["available","partial"]}},"required":["state"]},
+          "then": {"oneOf":[{"required":["path"]},{"required":["rows"]},{"required":["pinned"]}]},
+          "else": {
+            "not": {
+              "anyOf": [
+                {"required":["path"]},
+                {"required":["rows"]},
+                {"required":["pinned"]},
+                {"required":["sha256"]}
+              ]
+            }
+          }
+        },
+        {
+          "if": {"properties":{"format":{"const":"patch"}},"required":["format"]},
+          "then": {"required":["base_sha256"]},
+          "else": {"not":{"anyOf":[{"required":["base_sha256"]}]}}
+        },
+        {
+          "if": {"properties":{"format":{"const":"json-map"}},"required":["format"]},
+          "then": {"required":["pointer"]},
+          "else": {"not":{"anyOf":[{"required":["pointer"]}]}}
+        },
+        {
+          "if": {
+            "properties": {"format":{"enum":["docling-table","docling-text"]}},
+            "required": ["format"]
+          },
+          "then": {"required":["mapping"]},
+          "else": {"not":{"anyOf":[{"required":["mapping"]}]}}
+        },
+        {"if":{"required":["pinned"]},"then":{"required":["sha256"]}},
+        {
+          "if": {"required":["rows"]},
+          "then": {"properties":{"format":{"enum":["jsonl","json","patch"]}}}
+        }
+      ]
+    },
+    "mapping": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "texts": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {"$ref":"#/$defs/label"},
+              "additionalProperties": {"type":"string","pattern":"^#/texts/(?:0|[1-9][0-9]*)$"}
+            }
+          },
+          "required": ["texts"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "headers": {"type":"array","items":{"$ref":"#/$defs/label"},"uniqueItems":true,"minItems":1},
+            "tables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ref": {"type":"string","pattern":"^#/tables/(?:0|[1-9][0-9]*)$"},
+                  "notes": {
+                    "type": "array",
+                    "items": {"type":"string","pattern":"^#/texts/(?:0|[1-9][0-9]*)$"},
+                    "uniqueItems": true
+                  },
+                  "context": {
+                    "type": "array",
+                    "items": {"type":"string","pattern":"^#/texts/(?:0|[1-9][0-9]*)$"},
+                    "uniqueItems": true
+                  }
+                },
+                "required": ["ref","notes"],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["headers","tables"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "selector": {
+      "type": "object",
+      "properties": {
+        "source": {"$ref":"#/$defs/identifier"},
+        "ids": {"type":"array","items":{"$ref":"#/$defs/label"},"uniqueItems":true,"minItems":1},
+        "where": {
+          "type": "object",
+          "propertyNames": {"allOf":[{"$ref":"#/$defs/label"},{"not":{"enum":["id","loc","value","doc"]}}]},
+          "additionalProperties": {"$ref":"#/$defs/label"}
+        }
+      },
+      "required": ["source"],
+      "additionalProperties": false
+    },
+    "formula": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "value",
+            "text",
+            "sum",
+            "count",
+            "absent",
+            "rank",
+            "ratio",
+            "threshold",
+            "mean",
+            "min",
+            "max"
+          ]
+        },
+        "select": {"$ref":"#/$defs/selector"},
+        "requires": {"type":"array","items":{"$ref":"#/$defs/selector"}},
+        "denominator": {"$ref":"#/$defs/selector"},
+        "target": {"$ref":"#/$defs/label"},
+        "ties": {"enum":["competition","dense"]},
+        "expected_size": {"type":"integer","minimum":1},
+        "cmp": {"enum":["<","<=",">",">=","==","!="]},
+        "limit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            },
+            {"type":"number"}
+          ]
+        }
+      },
+      "required": ["op","select"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"op":{"const":"rank"}},"required":["op"]},
+          "then": {"required":["target","ties"]},
+          "else": {"not":{"anyOf":[{"required":["target"]},{"required":["ties"]},{"required":["expected_size"]}]}}
+        },
+        {
+          "if": {"properties":{"op":{"const":"threshold"}},"required":["op"]},
+          "then": {"required":["cmp","limit"]},
+          "else": {"not":{"anyOf":[{"required":["cmp"]},{"required":["limit"]}]}}
+        },
+        {
+          "if": {"properties":{"op":{"const":"ratio"}},"required":["op"]},
+          "then": {"required":["denominator"]}
+        },
+        {
+          "if": {"properties":{"op":{"not":{"enum":["ratio","threshold"]}}},"required":["op"]},
+          "then": {"not":{"anyOf":[{"required":["denominator"]}]}}
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref":"#/$defs/identifier"},
+        "title": {"$ref":"#/$defs/label"},
+        "title_ja": {"$ref":"#/$defs/label"},
+        "outputs": {"type":"array","items":{"$ref":"#/$defs/label"},"uniqueItems":true},
+        "op": {
+          "enum": [
+            "value",
+            "text",
+            "sum",
+            "count",
+            "absent",
+            "rank",
+            "ratio",
+            "threshold",
+            "mean",
+            "min",
+            "max"
+          ]
+        },
+        "select": {"$ref":"#/$defs/selector"},
+        "requires": {"type":"array","items":{"$ref":"#/$defs/selector"}},
+        "denominator": {"$ref":"#/$defs/selector"},
+        "target": {"$ref":"#/$defs/label"},
+        "ties": {"enum":["competition","dense"]},
+        "expected_size": {"type":"integer","minimum":1},
+        "cmp": {"enum":["<","<=",">",">=","==","!="]},
+        "limit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            },
+            {"type":"number"}
+          ]
+        },
+        "expected": {
+          "anyOf": [
+            {"$ref":"#/$defs/label"},
+            {"type":"boolean"},
+            {
+              "type": "object",
+              "properties": {"rank":{"type":"integer","minimum":1},"ties":{"type":"integer","minimum":1}},
+              "required": ["rank","ties"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "previous": {"$ref":"#/$defs/formula"}
+      },
+      "required": ["id","op","select"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"op":{"const":"rank"}},"required":["op"]},
+          "then": {"required":["target","ties"]},
+          "else": {"not":{"anyOf":[{"required":["target"]},{"required":["ties"]},{"required":["expected_size"]}]}}
+        },
+        {
+          "if": {"properties":{"op":{"const":"threshold"}},"required":["op"]},
+          "then": {"required":["cmp","limit"]},
+          "else": {"not":{"anyOf":[{"required":["cmp"]},{"required":["limit"]}]}}
+        },
+        {
+          "if": {"properties":{"op":{"const":"ratio"}},"required":["op"]},
+          "then": {"required":["denominator"]}
+        },
+        {
+          "if": {"properties":{"op":{"not":{"enum":["ratio","threshold"]}}},"required":["op"]},
+          "then": {"not":{"anyOf":[{"required":["denominator"]}]}}
+        },
+        {
+          "if": {"properties":{"op":{"enum":["absent","threshold"]}},"required":["op"]},
+          "then": {"properties":{"expected":{"type":"boolean"}}}
+        },
+        {
+          "if": {"properties":{"op":{"const":"rank"}},"required":["op"]},
+          "then": {
+            "properties": {
+              "expected": {
+                "type": "object",
+                "properties": {"rank":{"type":"integer","minimum":1},"ties":{"type":"integer","minimum":1}},
+                "required": ["rank","ties"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"op":{"not":{"enum":["absent","threshold","rank"]}}},
+            "required": ["op"]
+          },
+          "then": {"properties":{"expected":{"$ref":"#/$defs/label"}}}
+        }
+      ]
+    }
+  }
+}

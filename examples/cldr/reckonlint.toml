@@ -1,0 +1,45 @@
+schema = "reckonlint-brief/1"
+project = "field-positions"
+article = "brief.md"
+suffix = ""
+origin = "unicode-org/cldr-json"
+extractor = { id = "select-population", version = "1" }
+before = "2024-04-17"
+after = "2025-03-13"
+
+[claims]
+place = { row = "RE", edition = "latest", rank = { method = "competition", tied = 1, size = 258 } }
+then = { row = "RE", edition = "2024-04-17", rank = { method = "competition", tied = 1, size = 258 } }
+field = { row = "RE", edition = "latest" }
+
+[rights]
+reuse = "permitted"
+basis = "Unicode-3.0. See LICENSE-UNICODE.txt"
+attribution = "Copyright © 2015-2024 Unicode, Inc."
+
+[scope]
+unit = "people"
+period = "as supplied in each CLDR edition"
+region = "all literal territoryInfo keys"
+population = "one entry per listed territory code"
+definition = "the CLDR _population field"
+grouping = "no merging or deduplication of territories"
+exception = "no inference about actual population on a common date"
+exclusion = "no country-only filter"
+footnote = "A regression over the files, unsuitable as a current global population ranking."
+
+[editions.2024-04-17]
+path = "population-45.csv"
+sha256 = "4c759392eb76e9bf8fd649aa1c4f66c4af8cceb02b0c63b0426ce9497a09cd04"
+revision = "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json"
+captured_at = "2026-12-21T19:52:04Z"
+completeness = "complete"
+evidence = "All 258 literal territoryInfo entries from the pinned file, including special codes. Original SHA-256 7541454e0a4cc58e45981e72d244085d256953499e11c309cb85c01f0cad02c8"
+
+[editions.2025-03-13]
+path = "population-47.csv"
+sha256 = "e44e921ece184e3dd74b4ae3f205b35e7b1082534d035f0e49f57425945996c2"
+revision = "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json"
+captured_at = "2026-12-21T19:52:04Z"
+completeness = "complete"
+evidence = "All 258 literal territoryInfo entries from the pinned file, including special codes. Original SHA-256 1fc8e5625dd4abe7b37f8261ee88c5295f3ca323526bd1ea590f046ddfb946fb"

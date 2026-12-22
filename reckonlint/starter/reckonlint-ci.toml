@@ -1,0 +1,5 @@
+schema = "reckonlint-pr/1"
+[publish]
+aug = {file = "brief.md", show = "value"}
+first = {file = "brief.md", show = "location"}
+jul = {file = "brief.md", show = "value"}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+reckonlint/starter/*.csv -text
+examples/cldr/??-??.json -text
+examples/cldr/population-??.csv -text
+examples/cldr/LICENSE-UNICODE.txt -text

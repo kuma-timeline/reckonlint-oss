@@ -1,0 +1,1 @@
+{"after_reused": 990, "changed_keys": 10, "checked": 1000, "claims": 1000, "emitted_rules": 1000, "expected_edits": 10, "generation_s": 0.0130999, "human_time_measured": false, "input_articles": 1000, "phase": "done", "rebuild_checked": 1000, "review": 10, "rule_bytes": 202781, "states": {"result_changed": 10, "unchanged": 990}, "unknown": 0}

@@ -1,0 +1,9 @@
+file,tq_ms_per_query,faiss_ms_per_query,upstream_blob
+speed_d1536_2bit_arm_mt.json,0.189,0.247,a7af4aea9ceb09324ab5882bff2956011ea422e9
+speed_d1536_2bit_arm_st.json,1.539,2.017,b9bbbe064a6f5e67c1fa517bf2c1c64f0d6521cc
+speed_d1536_4bit_arm_mt.json,0.411,0.498,ddf483390402035257ab27384aa49149b5e1ac92
+speed_d1536_4bit_arm_st.json,3.249,4.017,d91af41c1c7d8e3b9be6c6ac787c57cf9db03cc5
+speed_d3072_2bit_arm_mt.json,0.412,0.492,ffaf4b6a604f9ad8bf0f51be6b924f47e15917cc
+speed_d3072_2bit_arm_st.json,3.268,3.941,a511ba1735e2635cecc4d5cc49f67c697892dd1a
+speed_d3072_4bit_arm_mt.json,0.813,0.982,d8f8952b4194d676a01ec5bdc80a831cc5992005
+speed_d3072_4bit_arm_st.json,6.419,7.936,051cc1fc727e492590c27f6cd191985b1c865180

@@ -1,0 +1,267 @@
+{
+  "schema": "reckonlint/1",
+  "project": "demo",
+  "before": {
+    "sales": {
+      "version": "01",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "sales/1",
+      "extractor": {
+        "id": "manual",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original fictional example",
+        "attribution": "ReckonLint synthetic example"
+      },
+      "scope": {
+        "unit": "units",
+        "period": "calendar year",
+        "region": "A",
+        "population": "registrations",
+        "definition": "vehicles sold",
+        "footnote": "Domestic records",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as filed"
+      },
+      "completeness": "complete",
+      "evidence": "All rows of this fictional edition are included.",
+      "index": [
+        "year"
+      ],
+      "rows": [
+        {
+          "id": "J",
+          "year": "2025",
+          "value": "12000"
+        },
+        {
+          "id": "C",
+          "year": "2025",
+          "value": "9000"
+        },
+        {
+          "id": "J-24",
+          "year": "2024",
+          "value": "9500"
+        }
+      ]
+    },
+    "plans": {
+      "version": "01",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "investment/1",
+      "extractor": {
+        "id": "manual",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original fictional example",
+        "attribution": "ReckonLint synthetic example"
+      },
+      "scope": {
+        "unit": "million USD",
+        "period": "calendar year",
+        "region": "A",
+        "population": "plant A",
+        "definition": "published investment",
+        "footnote": "Completed projects only",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as filed"
+      },
+      "completeness": "complete",
+      "evidence": "All rows of this fictional edition are included.",
+      "index": [],
+      "rows": [
+        {
+          "id": "A",
+          "value": "500"
+        }
+      ]
+    }
+  },
+  "after": {
+    "sales": {
+      "version": "02",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "sales/1",
+      "extractor": {
+        "id": "manual",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original fictional example",
+        "attribution": "ReckonLint synthetic example"
+      },
+      "scope": {
+        "unit": "units",
+        "period": "calendar year",
+        "region": "A",
+        "population": "registrations",
+        "definition": "vehicles sold",
+        "footnote": "Domestic records",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as filed"
+      },
+      "completeness": "complete",
+      "evidence": "All rows of this fictional edition are included.",
+      "index": [
+        "year"
+      ],
+      "rows": [
+        {
+          "id": "J",
+          "year": "2025",
+          "value": "12000"
+        },
+        {
+          "id": "C",
+          "year": "2025",
+          "value": "9000"
+        },
+        {
+          "id": "J-24",
+          "year": "2024",
+          "value": "9500"
+        },
+        {
+          "id": "D",
+          "year": "2025",
+          "value": "15000"
+        }
+      ]
+    },
+    "plans": {
+      "version": "02",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "investment/1",
+      "extractor": {
+        "id": "manual",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original fictional example",
+        "attribution": "ReckonLint synthetic example"
+      },
+      "scope": {
+        "unit": "million USD",
+        "period": "calendar year",
+        "region": "A",
+        "population": "plant A",
+        "definition": "published investment",
+        "footnote": "Includes unapproved phase II / 未承認の第2期を含む",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as filed"
+      },
+      "completeness": "complete",
+      "evidence": "All rows of this fictional edition are included.",
+      "index": [],
+      "rows": [
+        {
+          "id": "A",
+          "value": "500"
+        }
+      ]
+    }
+  },
+  "claims": [
+    {
+      "id": "leader",
+      "title": "J led the market in 2025",
+      "op": "rank",
+      "select": {
+        "source": "sales",
+        "where": {
+          "year": "2025"
+        }
+      },
+      "target": "J",
+      "ties": "competition",
+      "expected": {
+        "rank": 1,
+        "ties": 1
+      },
+      "outputs": [
+        "market.md#leaders",
+        "dashboard:overview"
+      ],
+      "title_ja": "2025年、J社は単独首位だった"
+    },
+    {
+      "id": "price",
+      "title": "500 million USD was already invested",
+      "op": "value",
+      "select": {
+        "source": "plans",
+        "ids": [
+          "A"
+        ]
+      },
+      "expected": "500",
+      "outputs": [
+        "market.md#investment"
+      ],
+      "title_ja": "5億米ドルはすでに投資された"
+    },
+    {
+      "id": "absent",
+      "title": "There were no registrations for D",
+      "op": "absent",
+      "select": {
+        "source": "sales",
+        "where": {
+          "year": "2025"
+        },
+        "ids": [
+          "D"
+        ]
+      },
+      "expected": true,
+      "outputs": [
+        "market.md#appendix"
+      ],
+      "title_ja": "D社の登録はなかった"
+    },
+    {
+      "id": "reported",
+      "title": "J reported 12,000 units",
+      "op": "value",
+      "select": {
+        "source": "sales",
+        "where": {
+          "year": "2025"
+        },
+        "ids": [
+          "J"
+        ]
+      },
+      "expected": "12000",
+      "title_ja": "J社の公表値は12,000台"
+    },
+    {
+      "id": "prior",
+      "title": "2024 registrations",
+      "op": "sum",
+      "select": {
+        "source": "sales",
+        "where": {
+          "year": "2024"
+        }
+      },
+      "expected": "9500",
+      "title_ja": "2024年の登録台数"
+    }
+  ]
+}

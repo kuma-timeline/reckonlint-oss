@@ -1,0 +1,83 @@
+{
+  "ons": {
+    "focus": "aug",
+    "replacement": "0.0%",
+    "truth": {
+      "aug": {
+        "line": 3,
+        "values": [
+          "+0.1%",
+          "0.0%"
+        ]
+      },
+      "first": {
+        "line": 4,
+        "values": [
+          "+0.1%",
+          "+0.1%"
+        ]
+      },
+      "jul": {
+        "line": 5,
+        "values": [
+          "+0.4%",
+          "+0.4%"
+        ]
+      }
+    }
+  },
+  "cldr": {
+    "focus": "place",
+    "replacement": "167",
+    "truth": {
+      "place": {
+        "line": 3,
+        "values": [
+          "165",
+          "167"
+        ]
+      },
+      "then": {
+        "line": 4,
+        "values": [
+          "165",
+          "165"
+        ]
+      },
+      "field": {
+        "line": 5,
+        "values": [
+          "787584",
+          "787584"
+        ]
+      }
+    }
+  },
+  "census": {
+    "focus": "count",
+    "replacement": "19947809",
+    "truth": {
+      "count": {
+        "line": 3,
+        "values": [
+          "20002427",
+          "19947809"
+        ]
+      },
+      "then": {
+        "line": 4,
+        "values": [
+          "20002427",
+          "20002427"
+        ]
+      },
+      "place": {
+        "line": 5,
+        "values": [
+          "4",
+          "4"
+        ]
+      }
+    }
+  }
+}

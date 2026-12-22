@@ -1,0 +1,205 @@
+{
+  "schema": "reckonlint/1",
+  "project": "population-fields",
+  "claims": [
+    {
+      "id": "position-RE",
+      "op": "rank",
+      "select": {
+        "source": "territories"
+      },
+      "target": "RE",
+      "ties": "competition",
+      "title": "RE ranked 165 in the 258-entry CLDR table",
+      "expected": {
+        "rank": 165,
+        "ties": 1
+      },
+      "outputs": [
+        "territories.md#table"
+      ],
+      "title_ja": "CLDRの258コード中、REの収録値は165位"
+    },
+    {
+      "id": "reported-RE",
+      "op": "value",
+      "title": "Published field for RE",
+      "select": {
+        "source": "territories",
+        "ids": [
+          "RE"
+        ]
+      },
+      "expected": "787584",
+      "outputs": [
+        "labels.md#RE"
+      ],
+      "title_ja": "CLDRの収録値（RE）"
+    },
+    {
+      "id": "position-EH",
+      "op": "rank",
+      "select": {
+        "source": "territories"
+      },
+      "target": "EH",
+      "ties": "competition",
+      "title": "EH ranked 169 in the 258-entry CLDR table",
+      "expected": {
+        "rank": 169,
+        "ties": 1
+      },
+      "outputs": [
+        "territories.md#table"
+      ],
+      "title_ja": "CLDRの258コード中、EHの収録値は169位"
+    },
+    {
+      "id": "reported-EH",
+      "op": "value",
+      "title": "Published field for EH",
+      "select": {
+        "source": "territories",
+        "ids": [
+          "EH"
+        ]
+      },
+      "expected": "652271",
+      "outputs": [
+        "labels.md#EH"
+      ],
+      "title_ja": "CLDRの収録値（EH）"
+    },
+    {
+      "id": "position-JP",
+      "op": "rank",
+      "select": {
+        "source": "territories"
+      },
+      "target": "JP",
+      "ties": "competition",
+      "title": "JP ranked 11 in the 258-entry CLDR table",
+      "expected": {
+        "rank": 11,
+        "ties": 1
+      },
+      "outputs": [
+        "territories.md#table"
+      ],
+      "title_ja": "CLDRの258コード中、JPの収録値は11位"
+    },
+    {
+      "id": "reported-JP",
+      "op": "value",
+      "title": "Published field for JP",
+      "select": {
+        "source": "territories",
+        "ids": [
+          "JP"
+        ]
+      },
+      "expected": "125507000",
+      "outputs": [
+        "labels.md#JP"
+      ],
+      "title_ja": "CLDRの収録値（JP）"
+    },
+    {
+      "id": "codes",
+      "op": "count",
+      "select": {
+        "source": "territories"
+      },
+      "expected": "258",
+      "title_ja": "収録コード数は258件"
+    },
+    {
+      "id": "limit-JP",
+      "op": "threshold",
+      "limit": "124000000",
+      "cmp": ">=",
+      "title": "The JP field reached 124 million",
+      "select": {
+        "source": "territories",
+        "ids": [
+          "JP"
+        ]
+      },
+      "expected": true,
+      "outputs": [
+        "indicators.md#cutoff"
+      ],
+      "title_ja": "JPの値は1億2,400万以上"
+    }
+  ],
+  "before": {
+    "territories": {
+      "version": "45.0.0",
+      "state": "available",
+      "captured_at": "2026-12-21T19:52:04Z",
+      "schema_id": "cldr-population/1",
+      "extractor": {
+        "id": "select-population",
+        "version": "1"
+      },
+      "origin": "unicode-org/cldr-json",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json",
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "format": "csv",
+      "path": "population-45.csv",
+      "completeness": "complete",
+      "evidence": "All 258 literal territoryInfo entries from the pinned file, including special codes. Original SHA-256 7541454e0a4cc58e45981e72d244085d256953499e11c309cb85c01f0cad02c8",
+      "scope": {
+        "unit": "people",
+        "period": "as supplied in each CLDR edition",
+        "region": "all literal territoryInfo keys",
+        "population": "one entry per listed territory code",
+        "definition": "the CLDR _population field",
+        "grouping": "no merging or deduplication of territories",
+        "exception": "no inference about actual population on a common date",
+        "exclusion": "no country-only filter",
+        "footnote": "A regression over the files, unsuitable as a current global population ranking."
+      }
+    }
+  },
+  "after": {
+    "territories": {
+      "version": "47.0.0",
+      "state": "available",
+      "captured_at": "2026-12-21T19:52:04Z",
+      "schema_id": "cldr-population/1",
+      "extractor": {
+        "id": "select-population",
+        "version": "1"
+      },
+      "origin": "unicode-org/cldr-json",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json",
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "format": "csv",
+      "path": "population-47.csv",
+      "completeness": "complete",
+      "evidence": "All 258 literal territoryInfo entries from the pinned file, including special codes. Original SHA-256 1fc8e5625dd4abe7b37f8261ee88c5295f3ca323526bd1ea590f046ddfb946fb",
+      "scope": {
+        "unit": "people",
+        "period": "as supplied in each CLDR edition",
+        "region": "all literal territoryInfo keys",
+        "population": "one entry per listed territory code",
+        "definition": "the CLDR _population field",
+        "grouping": "no merging or deduplication of territories",
+        "exception": "no inference about actual population on a common date",
+        "exclusion": "no country-only filter",
+        "footnote": "A regression over the files, unsuitable as a current global population ranking."
+      }
+    }
+  }
+}

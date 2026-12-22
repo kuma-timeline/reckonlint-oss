@@ -1,0 +1,9 @@
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md THIRD_PARTY.md
+recursive-include reckonlint/starter *.csv *.md *.toml
+recursive-include docs *.md *.png
+include examples/cldr/reckonlint.toml examples/census/reckonlint.toml
+recursive-include examples *.py *.json *.md *.csv *.jsonl *.txt *.yml
+recursive-include benchmarks *.py *.md *.jsonl *.json *.txt
+recursive-include tests *.py
+global-exclude *.py[cod] .env *.sqlite* *.db* *.pem *.key
+recursive-include scripts *.py

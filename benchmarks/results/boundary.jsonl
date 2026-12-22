@@ -1,0 +1,12 @@
+{"fingerprint_changed":true,"label":"offsetting edits","review":false,"review_expected":false,"state":"unchanged"}
+{"fingerprint_changed":true,"label":"unchanged share","review":false,"review_expected":false,"state":"unchanged"}
+{"fingerprint_changed":true,"label":"above cutoff","review":false,"review_expected":false,"state":"unchanged"}
+{"fingerprint_changed":true,"label":"runner-up corrected","review":false,"review_expected":false,"state":"unchanged"}
+{"fingerprint_changed":true,"label":"count excludes amounts","review":false,"review_expected":false,"state":"unchanged"}
+{"fingerprint_changed":true,"label":"same total, substituted member","review":true,"review_expected":true,"state":"set_membership_changed"}
+{"fingerprint_changed":true,"label":"tied leader","review":true,"review_expected":true,"state":"result_changed"}
+{"fingerprint_changed":false,"label":"underlying numeric error","review":true,"review_expected":true,"state":"incomplete_or_unknown"}
+{"fingerprint_changed":false,"label":"initial assertion unsupported","review":true,"review_expected":true,"state":"review_required"}
+{"fingerprint_changed":false,"label":"both sides partial","review":true,"review_expected":true,"state":"incomplete_or_unknown"}
+{"fingerprint_changed":true,"label":"amended cutoff, same answer","review":true,"review_expected":true,"state":"scope_or_definition_changed"}
+{"fingerprint_changed":true,"label":"external note","review":true,"review_expected":true,"state":"scope_or_definition_changed"}

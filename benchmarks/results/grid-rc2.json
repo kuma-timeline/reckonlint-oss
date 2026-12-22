@@ -1,0 +1,192 @@
+{
+  "benchmark": "all-pairs/1",
+  "cases": 324,
+  "decisions": 1296,
+  "methods": {
+    "full": {
+      "after_reused": 0,
+      "all": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 236,
+        "tp": 1060
+      },
+      "ledger_and_read_seconds": 1.1412196000019321,
+      "ledger_bytes": 2800732,
+      "per_rule": {
+        "rank": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        },
+        "sum": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 38,
+          "tp": 286
+        },
+        "threshold": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 90,
+          "tp": 234
+        },
+        "value": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        }
+      },
+      "state_and_values_match": true
+    },
+    "handwritten": {
+      "all": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 236,
+        "tp": 1060
+      },
+      "in_memory_seconds": 0.019179957002052106,
+      "per_rule": {
+        "rank": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        },
+        "sum": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 38,
+          "tp": 286
+        },
+        "threshold": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 90,
+          "tp": 234
+        },
+        "value": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        }
+      }
+    },
+    "incremental": {
+      "after_reused": 108,
+      "all": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 236,
+        "tp": 1060
+      },
+      "ledger_and_read_seconds": 2.4909622539998963,
+      "ledger_bytes": 4340828,
+      "per_rule": {
+        "rank": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        },
+        "sum": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 38,
+          "tp": 286
+        },
+        "threshold": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 90,
+          "tp": 234
+        },
+        "value": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        }
+      },
+      "state_and_values_match": true
+    },
+    "scoped": {
+      "all": {
+        "fn": 0,
+        "fp": 128,
+        "tn": 108,
+        "tp": 1060
+      },
+      "in_memory_seconds": 0.015597278994391672,
+      "per_rule": {
+        "rank": {
+          "fn": 0,
+          "fp": 36,
+          "tn": 18,
+          "tp": 270
+        },
+        "sum": {
+          "fn": 0,
+          "fp": 20,
+          "tn": 18,
+          "tp": 286
+        },
+        "threshold": {
+          "fn": 0,
+          "fp": 72,
+          "tn": 18,
+          "tp": 234
+        },
+        "value": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 54,
+          "tp": 270
+        }
+      }
+    },
+    "whole": {
+      "all": {
+        "fn": 0,
+        "fp": 200,
+        "tn": 36,
+        "tp": 1060
+      },
+      "in_memory_seconds": 0.009255148004740477,
+      "per_rule": {
+        "rank": {
+          "fn": 0,
+          "fp": 45,
+          "tn": 9,
+          "tp": 270
+        },
+        "sum": {
+          "fn": 0,
+          "fp": 29,
+          "tn": 9,
+          "tp": 286
+        },
+        "threshold": {
+          "fn": 0,
+          "fp": 81,
+          "tn": 9,
+          "tp": 234
+        },
+        "value": {
+          "fn": 0,
+          "fp": 45,
+          "tn": 9,
+          "tp": 270
+        }
+      }
+    }
+  },
+  "platform": "Linux",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "version": "0.1.0rc2"
+}

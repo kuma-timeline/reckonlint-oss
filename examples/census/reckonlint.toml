@@ -1,0 +1,45 @@
+schema = "reckonlint-brief/1"
+project = "state-estimates"
+article = "brief.md"
+suffix = ""
+origin = "U.S. Census Bureau, Population Estimates Program"
+extractor = { id = "select-50-state-fields", version = "1" }
+before = "2026-01-27"
+after = "2026-12-17"
+
+[claims]
+count = { row = "36", edition = "latest" }
+then = { row = "36", edition = "2026-01-27" }
+place = { row = "36", edition = "latest", rank = { method = "competition", tied = 1, size = 50 } }
+
+[rights]
+reuse = "permitted"
+basis = "Published federal statistics. See the Census Bureau public-use statement and 17 USC 105."
+attribution = "Source: U.S. Census Bureau, Population Estimates Program, Vintage 2025 and Vintage 2026. Independent selection and calculations."
+
+[scope]
+unit = "people"
+period = "July 1, 2025 in both releases"
+population = "Resident population estimates for each of 50 states"
+region = "United States"
+definition = "POPESTIMATE2025 where SUMLEV is 040 in the specified vintage"
+grouping = "One observation per two-digit state FIPS code"
+footnote = "Each vintage revises a time series. Compare the same estimate year."
+exclusion = "Exclude DC, Puerto Rico, regions, divisions and national totals"
+exception = "No replacement of suppressed or missing values"
+
+[editions.2026-01-27]
+path = "v2025.csv"
+sha256 = "42556b0ba244f1caea683c742316d6b8713098f9f152819dc9ddc715a1f00eea"
+revision = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv"
+captured_at = "2026-12-22T11:52:33Z"
+completeness = "complete"
+evidence = "All 50 state FIPS keys checked. Original SHA-256 92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9"
+
+[editions.2026-12-17]
+path = "v2026.csv"
+sha256 = "e563209a1d1114696c51b6b68ba224d95067dadccbef45fbbb4f56773a986aa9"
+revision = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv"
+captured_at = "2026-12-22T11:52:36Z"
+completeness = "complete"
+evidence = "All 50 state FIPS keys checked. Original SHA-256 cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec"

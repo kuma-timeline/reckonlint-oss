@@ -1,0 +1,26 @@
+{
+  "ja-45.json": {
+    "blob": "5f221ae74b1f22becc68f592dc3d01a5068ff5b5",
+    "url": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/ja/territories.json"
+  },
+  "ja-47.json": {
+    "blob": "14474401d8940c20a88081c1a1042291bdba116e",
+    "url": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/ja/territories.json"
+  },
+  "en-45.json": {
+    "blob": "a92b7df3d6a0b0aa6755c6c917ee97db4c18a105",
+    "url": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/en/territories.json"
+  },
+  "en-47.json": {
+    "blob": "3f3a27182aee6260c3e5a4ee6ba5c8327550c199",
+    "url": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/en/territories.json"
+  },
+  "zh-45.json": {
+    "blob": "7931a142471ce07326c5c6257b38e566c47a6b39",
+    "url": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/zh/territories.json"
+  },
+  "zh-47.json": {
+    "blob": "8e4d43760291815241f36b40cc3abb40db7c78bb",
+    "url": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/zh/territories.json"
+  }
+}

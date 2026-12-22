@@ -1,0 +1,304 @@
+{
+  "schema": "reckonlint/1",
+  "project": "territory-labels",
+  "before": {
+    "ja": {
+      "version": "45.0.0",
+      "state": "available",
+      "path": "ja-45.json",
+      "format": "json-map",
+      "pointer": "/main/ja/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/ja/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob 5f221ae74b1f22becc68f592dc3d01a5068ff5b5",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR ja display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    },
+    "en": {
+      "version": "45.0.0",
+      "state": "available",
+      "path": "en-45.json",
+      "format": "json-map",
+      "pointer": "/main/en/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/en/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob a92b7df3d6a0b0aa6755c6c917ee97db4c18a105",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR en display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    },
+    "zh": {
+      "version": "45.0.0",
+      "state": "available",
+      "path": "zh-45.json",
+      "format": "json-map",
+      "pointer": "/main/zh/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-localenames-full/main/zh/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob 7931a142471ce07326c5c6257b38e566c47a6b39",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR zh display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    }
+  },
+  "after": {
+    "ja": {
+      "version": "47.0.0",
+      "state": "available",
+      "path": "ja-47.json",
+      "format": "json-map",
+      "pointer": "/main/ja/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/ja/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob 14474401d8940c20a88081c1a1042291bdba116e",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR ja display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    },
+    "en": {
+      "version": "47.0.0",
+      "state": "available",
+      "path": "en-47.json",
+      "format": "json-map",
+      "pointer": "/main/en/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/en/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob 3f3a27182aee6260c3e5a4ee6ba5c8327550c199",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR en display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    },
+    "zh": {
+      "version": "47.0.0",
+      "state": "available",
+      "path": "zh-47.json",
+      "format": "json-map",
+      "pointer": "/main/zh/localeDisplayNames/territories",
+      "url": "https://github.com/unicode-org/cldr-json",
+      "origin": "unicode-org/cldr-json",
+      "revision": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-localenames-full/main/zh/territories.json",
+      "schema_id": "cldr-territory-labels/1",
+      "captured_at": "2026-12-21T19:37:17Z",
+      "extractor": {
+        "id": "json-map",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Unicode-3.0. See LICENSE-UNICODE.txt",
+        "attribution": "Copyright © 2015-2024 Unicode, Inc."
+      },
+      "completeness": "complete",
+      "evidence": "Complete key set at the specified path in the pinned file. Source blob 8e4d43760291815241f36b40cc3abb40db7c78bb",
+      "scope": {
+        "unit": "locale entry",
+        "population": "keys in the selected map",
+        "period": "release snapshot",
+        "region": "all territory codes",
+        "definition": "CLDR zh display labels",
+        "footnote": "includes alt keys",
+        "exception": "none",
+        "exclusion": "inherited fallback values",
+        "grouping": "one entry per literal key"
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "ja-count",
+      "op": "count",
+      "title": "地域の表示名は何件あるか",
+      "select": {
+        "source": "ja"
+      }
+    },
+    {
+      "id": "ja-alt",
+      "op": "absent",
+      "title": "ja · Is IO-alt-biot absent?",
+      "select": {
+        "source": "ja",
+        "ids": [
+          "IO-alt-biot"
+        ]
+      }
+    },
+    {
+      "id": "ja-jp",
+      "op": "text",
+      "title": "ja · JP",
+      "select": {
+        "source": "ja",
+        "ids": [
+          "JP"
+        ]
+      }
+    },
+    {
+      "id": "en-count",
+      "op": "count",
+      "title": "How many territory labels are present?",
+      "select": {
+        "source": "en"
+      }
+    },
+    {
+      "id": "en-alt",
+      "op": "absent",
+      "title": "en · Is CC-alt-short absent?",
+      "select": {
+        "source": "en",
+        "ids": [
+          "CC-alt-short"
+        ]
+      }
+    },
+    {
+      "id": "en-jp",
+      "op": "text",
+      "title": "en · JP",
+      "select": {
+        "source": "en",
+        "ids": [
+          "JP"
+        ]
+      }
+    },
+    {
+      "id": "zh-count",
+      "op": "count",
+      "title": "区域显示名称的数量",
+      "select": {
+        "source": "zh"
+      }
+    },
+    {
+      "id": "zh-alt",
+      "op": "absent",
+      "title": "zh · Is GB-alt-short absent?",
+      "select": {
+        "source": "zh",
+        "ids": [
+          "GB-alt-short"
+        ]
+      }
+    },
+    {
+      "id": "zh-jp",
+      "op": "text",
+      "title": "zh · JP",
+      "select": {
+        "source": "zh",
+        "ids": [
+          "JP"
+        ]
+      }
+    }
+  ]
+}

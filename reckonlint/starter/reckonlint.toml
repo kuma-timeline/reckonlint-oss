@@ -1,0 +1,45 @@
+schema = "reckonlint-brief/1"
+project = "uk-gdp"
+article = "brief.md"
+suffix = "%"
+origin = "Office for National Statistics, GDP monthly estimate, UK"
+extractor = { id = "manual-headline", version = "1" }
+before = "2026-10-15"
+after = "2026-11-12"
+
+[claims]
+aug   = { row = "2026-08", edition = "latest", title = "August, updated estimate", title_ja = "8月の改定後の値" }
+first = { row = "2026-08", edition = "2026-10-15", title = "August, as reported on 15 October", title_ja = "10月15日発表時点の8月" }
+jul   = { row = "2026-07", edition = "latest", title = "July, updated estimate", title_ja = "7月の改定後の値" }
+
+[editions.2026-10-15]
+path = "2026-10.csv"
+sha256 = "3eff6eb5664d17bdbbf41640d3f99ed2c5acbefb61d88463c88b4363be8957df"
+revision = "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/august2026"
+captured_at = "2026-12-22T06:50:00Z"
+completeness = "complete"
+evidence = "Both monthly cells were transcribed from section 1 and checked in section 2."
+
+[editions.2026-11-12]
+path = "2026-11.csv"
+sha256 = "11a1bfb0564ed75cf1a04861daf2bdbee4eaa16be105d2c33b9c5878df1c5eee"
+revision = "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/september2026"
+captured_at = "2026-12-22T06:50:00Z"
+completeness = "complete"
+evidence = "Both monthly cells were checked in sections 1 and 2, including the explicit August revision."
+
+[scope]
+unit = "percent"
+period = "Month on previous month, for the month keyed by id"
+region = "United Kingdom"
+population = "July and August 2026 headline observations only"
+definition = "Real GDP growth, monthly estimate"
+footnote = "One decimal place as published"
+exception = "No growth is represented as 0.0 at this precision"
+exclusion = "Exclude quarterly, three-month and year-on-year comparisons"
+grouping = "One value per month"
+
+[rights]
+reuse = "permitted"
+basis = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+attribution = "Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains public sector information licensed under the Open Government Licence v3.0."

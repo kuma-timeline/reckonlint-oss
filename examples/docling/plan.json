@@ -1,0 +1,246 @@
+{
+  "schema": "reckonlint/1",
+  "project": "two-pages",
+  "before": {
+    "units": {
+      "version": "1",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "delivery-register/1",
+      "origin": "Fictional two-page deliveries report",
+      "extractor": {
+        "id": "docling-core",
+        "version": "2.110.0"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original synthetic example",
+        "attribution": "ReckonLint contributors"
+      },
+      "scope": {
+        "unit": "vehicles",
+        "period": "2025",
+        "region": "A",
+        "population": "all sellers",
+        "definition": "declared delivery volume",
+        "footnote": "each page has its own linked note",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as published"
+      },
+      "completeness": "complete",
+      "evidence": "Both tables, two manually checked data rows and their linked notes in this example.",
+      "path": "old.json",
+      "format": "docling-table",
+      "columns": {
+        "会社": "id",
+        "台数": "value"
+      },
+      "mapping": {
+        "headers": [
+          "会社",
+          "台数"
+        ],
+        "tables": [
+          {
+            "ref": "#/tables/0",
+            "notes": [
+              "#/texts/0"
+            ]
+          },
+          {
+            "ref": "#/tables/1",
+            "notes": [
+              "#/texts/1"
+            ]
+          }
+        ]
+      }
+    },
+    "notes": {
+      "version": "1",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "delivery-register/1",
+      "origin": "Fictional two-page deliveries report",
+      "extractor": {
+        "id": "docling-core",
+        "version": "2.110.0"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original synthetic example",
+        "attribution": "ReckonLint contributors"
+      },
+      "scope": {
+        "unit": "paragraph",
+        "period": "2025",
+        "region": "A",
+        "population": "notes",
+        "definition": "delivery note text",
+        "footnote": "text body",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as published"
+      },
+      "completeness": "complete",
+      "evidence": "Both linked notes from this synthetic report.",
+      "path": "old.json",
+      "format": "docling-text",
+      "mapping": {
+        "texts": {
+          "note-a": "#/texts/0",
+          "note-b": "#/texts/1"
+        }
+      }
+    }
+  },
+  "after": {
+    "units": {
+      "version": "2",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "delivery-register/1",
+      "origin": "Fictional two-page deliveries report",
+      "extractor": {
+        "id": "docling-core",
+        "version": "2.110.0"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original synthetic example",
+        "attribution": "ReckonLint contributors"
+      },
+      "scope": {
+        "unit": "vehicles",
+        "period": "2025",
+        "region": "A",
+        "population": "all sellers",
+        "definition": "declared delivery volume",
+        "footnote": "each page has its own linked note",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as published"
+      },
+      "completeness": "complete",
+      "evidence": "Both tables, two manually checked data rows and their linked notes in this example.",
+      "path": "new.json",
+      "format": "docling-table",
+      "columns": {
+        "会社": "id",
+        "台数": "value"
+      },
+      "mapping": {
+        "headers": [
+          "会社",
+          "台数"
+        ],
+        "tables": [
+          {
+            "ref": "#/tables/0",
+            "notes": [
+              "#/texts/0"
+            ]
+          },
+          {
+            "ref": "#/tables/1",
+            "notes": [
+              "#/texts/1"
+            ]
+          }
+        ]
+      }
+    },
+    "notes": {
+      "version": "2",
+      "state": "available",
+      "captured_at": "2026-01-02T00:00:00Z",
+      "schema_id": "delivery-register/1",
+      "origin": "Fictional two-page deliveries report",
+      "extractor": {
+        "id": "docling-core",
+        "version": "2.110.0"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "Original synthetic example",
+        "attribution": "ReckonLint contributors"
+      },
+      "scope": {
+        "unit": "paragraph",
+        "period": "2025",
+        "region": "A",
+        "population": "notes",
+        "definition": "delivery note text",
+        "footnote": "text body",
+        "exception": "none",
+        "exclusion": "none",
+        "grouping": "as published"
+      },
+      "completeness": "complete",
+      "evidence": "Both linked notes from this synthetic report.",
+      "path": "new.json",
+      "format": "docling-text",
+      "mapping": {
+        "texts": {
+          "note-a": "#/texts/0",
+          "note-b": "#/texts/1"
+        }
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "delivery-a",
+      "title": "Vehicle deliveries · 甲",
+      "op": "value",
+      "select": {
+        "source": "units",
+        "ids": [
+          "甲"
+        ]
+      },
+      "expected": "500",
+      "outputs": [
+        "deliveries.md#vendor-a"
+      ]
+    },
+    {
+      "id": "delivery-b",
+      "title": "Vehicle deliveries · 乙",
+      "op": "value",
+      "select": {
+        "source": "units",
+        "ids": [
+          "乙"
+        ]
+      },
+      "expected": "230",
+      "outputs": [
+        "deliveries.md#vendor-b"
+      ]
+    },
+    {
+      "id": "deliveries",
+      "op": "sum",
+      "select": {
+        "source": "units"
+      },
+      "expected": "730",
+      "outputs": [
+        "summary.md#deliveries"
+      ]
+    },
+    {
+      "id": "note",
+      "op": "text",
+      "select": {
+        "source": "notes",
+        "ids": [
+          "note-a"
+        ]
+      },
+      "expected": "すでに納車した分のみ"
+    }
+  ]
+}

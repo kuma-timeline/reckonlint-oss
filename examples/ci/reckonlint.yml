@@ -1,0 +1,57 @@
+name: Article evidence
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the trusted base and reviewed wheel
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Read proposed files separately as data
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: incoming
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compare registered claims with approved inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          fail_tool() {
+            echo '::error::Check the trusted installation and runner settings.'
+            exit 3
+          }
+          wheel=trusted/tooling/reckonlint/reckonlint-0.1.0rc4-py3-none-any.whl
+          test -f "$wheel" && test ! -L "$wheel" || fail_tool
+          printf '%s  %s\n' '__PIN_SHA256__' "$wheel" | sha256sum --check --strict --status - 2>/dev/null || fail_tool
+          job=$(mktemp -d "$RUNNER_TEMP/rl.XXXXXXXX") || fail_tool
+          python -I -m venv "$job/venv" >/dev/null 2>&1 || fail_tool
+          py="$job/venv/bin/python"
+          "$py" -I -m pip --isolated --disable-pip-version-check install --no-index --no-deps --no-cache-dir "$wheel" >/dev/null 2>&1 || fail_tool
+          export TMPDIR="$job"
+          ulimit -v 1048576 || fail_tool
+          ulimit -c 0 || fail_tool
+          code=0
+          timeout --kill-after=5s 120s "$py" -IB -m reckonlint pr trusted incoming --github --counts --seconds 90 --unit-bytes 4194304 || code=$?
+          case "$code" in
+            0|1|2|3) exit "$code" ;;
+            124|137) echo '::error::Check interrupted. Inspect resource limits and rerun.'; exit 2 ;;
+            *) fail_tool ;;
+          esac

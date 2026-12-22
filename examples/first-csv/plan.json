@@ -1,0 +1,175 @@
+{
+  "schema": "reckonlint/1",
+  "project": "benchmark-csv",
+  "before": {
+    "sheet": {
+      "version": "edition-1",
+      "state": "available",
+      "captured_at": "2026-01-01T12:00:00Z",
+      "schema_id": "benchmark-sheet/1",
+      "extractor": {
+        "id": "fixture",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "This example contains only invented scores and notes.",
+        "attribution": "ReckonLint fictional benchmark"
+      },
+      "scope": {
+        "unit": "points for scores, literal text for notes",
+        "period": "winter evaluation",
+        "region": "all sites in the example",
+        "population": "the complete two-model comparison",
+        "definition": "reported score under the run protocol for each model",
+        "footnote": "Use the linked note for each score.",
+        "exception": "none in the fixture",
+        "exclusion": "none in the fixture",
+        "grouping": "one score per model"
+      },
+      "completeness": "complete",
+      "evidence": "The invented comparison includes both scores and both protocol notes.",
+      "format": "csv",
+      "columns": {
+        "item": "id",
+        "observation": "value"
+      },
+      "path": "old.csv"
+    }
+  },
+  "after": {
+    "sheet": {
+      "version": "edition-2",
+      "state": "available",
+      "captured_at": "2026-01-02T12:00:00Z",
+      "schema_id": "benchmark-sheet/1",
+      "extractor": {
+        "id": "fixture",
+        "version": "1"
+      },
+      "rights": {
+        "reuse": "permitted",
+        "basis": "This example contains only invented scores and notes.",
+        "attribution": "ReckonLint fictional benchmark"
+      },
+      "scope": {
+        "unit": "points for scores, literal text for notes",
+        "period": "winter evaluation",
+        "region": "all sites in the example",
+        "population": "the complete two-model comparison",
+        "definition": "reported score under the run protocol for each model",
+        "footnote": "Use the linked note for each score.",
+        "exception": "none in the fixture",
+        "exclusion": "none in the fixture",
+        "grouping": "one score per model"
+      },
+      "completeness": "complete",
+      "evidence": "The invented comparison includes both scores and both protocol notes.",
+      "format": "csv",
+      "columns": {
+        "item": "id",
+        "observation": "value"
+      },
+      "path": "new.csv"
+    }
+  },
+  "claims": [
+    {
+      "id": "cutoff",
+      "title": "A scored at least 90 on the first run",
+      "title_ja": "Aの初回スコアは90点以上だった",
+      "op": "threshold",
+      "select": {
+        "source": "sheet",
+        "ids": [
+          "A"
+        ]
+      },
+      "cmp": ">=",
+      "limit": "90",
+      "expected": true,
+      "requires": [
+        {
+          "source": "sheet",
+          "ids": [
+            "protocol-A"
+          ]
+        }
+      ],
+      "outputs": [
+        "release.md#cutoff"
+      ]
+    },
+    {
+      "id": "leader",
+      "title": "A ranked first under the same first-run protocol as B",
+      "title_ja": "AとBの初回同士を比べるとAが単独首位だった",
+      "op": "rank",
+      "select": {
+        "source": "sheet",
+        "where": {
+          "kind": "score"
+        }
+      },
+      "target": "A",
+      "ties": "competition",
+      "expected": {
+        "rank": 1,
+        "ties": 1
+      },
+      "requires": [
+        {
+          "source": "sheet",
+          "ids": [
+            "protocol-A",
+            "protocol-B"
+          ]
+        }
+      ],
+      "outputs": [
+        "release.md#leader",
+        "card.md#comparison"
+      ]
+    },
+    {
+      "id": "literal",
+      "title": "The table lists 92 for A",
+      "title_ja": "表のA欄には92と記載された",
+      "op": "value",
+      "select": {
+        "source": "sheet",
+        "ids": [
+          "A"
+        ]
+      },
+      "expected": "92",
+      "outputs": [
+        "card.md#raw-A"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "B scored 88 on the first run",
+      "title_ja": "Bの初回は88点だった",
+      "op": "value",
+      "select": {
+        "source": "sheet",
+        "ids": [
+          "B"
+        ]
+      },
+      "expected": "88",
+      "requires": [
+        {
+          "source": "sheet",
+          "ids": [
+            "protocol-B"
+          ]
+        }
+      ],
+      "outputs": [
+        "card.md#control"
+      ]
+    }
+  ]
+}

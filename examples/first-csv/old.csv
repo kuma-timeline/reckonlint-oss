@@ -1,0 +1,5 @@
+item,kind,observation
+A,score,92
+B,score,88
+protocol-A,note,"First run, no retries / 初回のみ / 仅首次"
+protocol-B,note,"First run, no retries / 初回のみ / 仅首次"

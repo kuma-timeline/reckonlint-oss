@@ -1,0 +1,12 @@
+{
+  "population-45.csv": {
+    "blob": "b636bf8d230d6aa7f47967f536b860398a2fada9",
+    "sha256": "7541454e0a4cc58e45981e72d244085d256953499e11c309cb85c01f0cad02c8",
+    "url": "https://github.com/unicode-org/cldr-json/blob/45.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json"
+  },
+  "population-47.csv": {
+    "blob": "df9a98d54728e5cf8f592a58be75d66c4beb6a5a",
+    "sha256": "1fc8e5625dd4abe7b37f8261ee88c5295f3ca323526bd1ea590f046ddfb946fb",
+    "url": "https://github.com/unicode-org/cldr-json/blob/47.0.0/cldr-json/cldr-core/supplemental/territoryInfo.json"
+  }
+}
